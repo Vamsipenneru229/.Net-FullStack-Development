@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vamsi - Student Portfolio</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #142d4e;
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav h2 {
+            color: #ffffff;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffcc66;
+            text-decoration: underline;
+        }
+
+        /* Home Section */
+        .home {
+            background: linear-gradient(120deg, #142d4e, #3986b8);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .home h1 {
+            font-size: 40px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .home p {
+            font-size: 20px;
+            color: #ffe4b5;
+            margin-top: 10px;
+        }
+
+        /* Common Sections */
+        section {
+            padding: 50px 8%;
+        }
+
+        section h2 {
+            color: #142d4e;
+            text-align: center;
+            font-size: 30px;
+            text-transform: uppercase;
+            text-decoration: underline;
+            text-decoration-color: #f39c12;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            margin: 15px auto;
+            max-width: 900px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+        }
+
+        /* About */
+        .about p {
+            font-size: 17px;
+            text-align: justify;
+            line-height: 1.8;
+            text-indent: 30px;
+            word-spacing: 2px;
+        }
+
+        .highlight {
+            color: #e74c3c;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        /* Education */
+        .education h3 {
+            color: #2874a6;
+            letter-spacing: 1px;
+        }
+
+        .education p {
+            color: #555555;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 18px;
+        }
+
+        .skill {
+            background-color: #2874a6;
+            color: white;
+            padding: 18px;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            background-color: #f39c12;
+            color: #142d4e;
+            transform: translateY(-5px);
+        }
+
+        /* Certificates */
+        .certificate {
+            border-left: 5px solid #f39c12;
+        }
+
+        .certificate h3 {
+            color: #2874a6;
+        }
+
+        /* Contact */
+        .contact {
+            background-color: #142d4e;
+            color: white;
+            text-align: center;
+        }
+
+        .contact h2 {
+            color: white;
+        }
+
+        .contact p {
+            margin: 10px;
+            font-size: 17px;
+        }
+
+        .contact a {
+            color: #ffcc66;
+            text-decoration: none;
+        }
+
+        .contact a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #091b30;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav div {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav a {
+                margin: 7px;
+                font-size: 14px;
+            }
+
+            .home h1 {
+                font-size: 28px;
+            }
+
+            .home p {
+                font-size: 17px;
+            }
+
+            section {
+                padding: 35px 5%;
+            }
+
+            section h2 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .home {
+                padding: 55px 15px;
+            }
+
+            .home h1 {
+                font-size: 23px;
+            }
+
+            nav h2 {
+                font-size: 21px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav>
+    <h2>VAMSI</h2>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- Home -->
+<div class="home" id="home">
+    <h1>Vamsi Penneru</h1>
+    <p>Student | Programmer | Future Software Developer</p>
+    <p>Welcome to My Personal Portfolio</p>
+</div>
+
+<!-- About -->
+<section id="about" class="about">
+    <h2>About Me</h2>
+
+    <div class="card">
+        <p>
+            Hello! I am <span class="highlight">Vamsi Penneru</span>.
+            I am a passionate student interested in programming,
+            web development and modern technologies.
+            I enjoy learning new skills and developing creative
+            projects. My aim is to become a successful software
+            developer.
+        </p>
+    </div>
+</section>
+
+<!-- Education -->
+<section id="education">
+    <h2>Education Details</h2>
+
+    <div class="card education">
+        <h3>Bachelor of Technology (B.Tech)</h3>
+        <p>College: Your College Name</p>
+        <p>Branch: Your Branch</p>
+        <p>Year: 2022 - 2026</p>
+    </div>
+
+    <div class="card education">
+        <h3>Intermediate</h3>
+        <p>College: Your Junior College</p>
+        <p>Group: MPC</p>
+        <p>Year: 2020 - 2022</p>
+    </div>
+
+    <div class="card education">
+        <h3>SSC</h3>
+        <p>School: Your School Name</p>
+        <p>Year: 2020</p>
+    </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+    <h2>My Skills</h2>
+
+    <div class="skills-container">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Python</div>
+        <div class="skill">Java</div>
+        <div class="skill">React</div>
+    </div>
+</section>
+
+<!-- Certificates -->
+<section id="certificates">
+    <h2>My Certificates</h2>
+
+    <div class="card certificate">
+        <h3>Web Development Certificate</h3>
+        <p>Completed HTML, CSS and JavaScript training.</p>
+    </div>
+
+    <div class="card certificate">
+        <h3>Python Programming Certificate</h3>
+        <p>Completed Python programming course.</p>
+    </div>
+
+    <div class="card certificate">
+        <h3>Internship Certificate</h3>
+        <p>Completed technical internship training.</p>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact">
+    <h2>Contact Me</h2>
+
+    <p>Email:
+        <a href="mailto:yourmail@gmail.com">
+            yourmail@gmail.com
+        </a>
+    </p>
+
+    <p>Phone: +91 XXXXXXXXXX</p>
+
+    <p>Location: Andhra Pradesh, India</p>
+
+    <p>LinkedIn:
+        <a href="#">My LinkedIn Profile</a>
+    </p>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>Copyright &copy; 2026 Vamsi Penneru</p>
+    <p>Designed using HTML and CSS</p>
+</footer>
+
+</body>
+</html>
