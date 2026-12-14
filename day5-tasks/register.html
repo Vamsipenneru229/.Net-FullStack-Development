@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | Student Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="welcome-panel" id="welcomePanel" onmouseenter="showInlineMessage()" onmouseleave="hideInlineMessage()">
+      <div class="brand-mark">SP</div>
+      <p class="eyebrow">STUDENT PORTAL</p>
+      <h1>Build your future, one step at a time.</h1>
+      <p class="panel-copy">Create your student account to access your personalized dashboard.</p>
+      <p id="inlineEventMessage" class="inline-event-message" aria-live="polite">Move your pointer over this panel.</p>
+      <div class="panel-bottom">A simple DOM, events and browser storage project.</div>
+    </section>
+
+    <section class="form-panel">
+      <div class="form-heading">
+        <p class="eyebrow">GET STARTED</p>
+        <h2>Create account</h2>
+        <p class="muted">Enter your details to register.</p>
+      </div>
+
+      <form id="registerForm" novalidate>
+        <label for="fullName">Full Name</label>
+        <input id="fullName" name="fullName" type="text" placeholder="e.g. Vamsi Penneru" autocomplete="name" required>
+
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" placeholder="Choose a username" autocomplete="username" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="At least 6 characters" autocomplete="new-password" required>
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Re-enter your password" autocomplete="new-password" required>
+
+        <p id="formMessage" class="message" role="status" aria-live="polite"></p>
+        <button class="primary-button" type="submit">Create account</button>
+      </form>
+
+      <p class="switch-link">Already registered? <a href="login.html">Sign in</a></p>
+      <p class="tiny-note">Learning demo only. Do not use a real password.</p>
+    </section>
+  </main>
+  <script src="register.js"></script>
+</body>
+</html>

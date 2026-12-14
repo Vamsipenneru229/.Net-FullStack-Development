@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Student Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell login-shell">
+    <section class="welcome-panel">
+      <div class="brand-mark">SP</div>
+      <p class="eyebrow">WELCOME BACK</p>
+      <h1>Your learning space is waiting.</h1>
+      <p class="panel-copy">Sign in with the username and password you registered.</p>
+      <div class="panel-bottom">Secure this demo account by using a sample password only.</div>
+    </section>
+
+    <section class="form-panel">
+      <div class="form-heading">
+        <p class="eyebrow">STUDENT PORTAL</p>
+        <h2>Sign in</h2>
+        <p class="muted">Enter your account credentials.</p>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" placeholder="Your username" autocomplete="username" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Your password" autocomplete="current-password" required>
+
+        <p id="formMessage" class="message" role="status" aria-live="polite"></p>
+        <button class="primary-button" type="submit">Login</button>
+      </form>
+
+      <p class="switch-link">New here? <a href="register.html">Create an account</a></p>
+    </section>
+  </main>
+  <script src="login.js"></script>
+</body>
+</html>

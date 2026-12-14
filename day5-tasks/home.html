@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Student Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar-brand" href="home.html"><span class="brand-mark small">SP</span> Student Portal</a>
+    <button id="logoutButton" class="outline-button" type="button">Logout</button>
+  </header>
+
+  <main class="dashboard">
+    <section class="dashboard-hero" id="dashboardHero">
+      <p class="eyebrow">YOUR DASHBOARD</p>
+      <h1 id="welcomeHeading">Welcome!</h1>
+      <p class="panel-copy">You have successfully signed in to your student portal.</p>
+    </section>
+
+    <section class="details-card">
+      <div>
+        <p class="eyebrow">ACCOUNT INFORMATION</p>
+        <h2>Your profile</h2>
+      </div>
+      <div class="detail-row"><span>Full name</span><strong id="profileName"></strong></div>
+      <div class="detail-row"><span>Username</span><strong id="profileUsername"></strong></div>
+      <div class="detail-row"><span>Email</span><strong id="profileEmail"></strong></div>
+      <p id="homeMessage" class="message success" role="status"></p>
+    </section>
+
+    <section class="details-card dom-card">
+      <p class="eyebrow">DOM DEMONSTRATION</p>
+      <h2>Try a DOM event</h2>
+      <p class="muted">Click the button to create a new element. Click it again to remove the element.</p>
+      <button id="domDemoButton" class="secondary-button" type="button">Add DOM message</button>
+      <div id="dynamicContent" class="dynamic-content"></div>
+    </section>
+
+    <p class="tiny-note centered">Registration is stored in localStorage. Login state is stored in sessionStorage.</p>
+  </main>
+  <script src="home.js"></script>
+</body>
+</html>
