@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusCore | User Management Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">NC</div>
+        <div>
+          <h1>NexusCore Directory</h1>
+          <p class="subtitle">Enterprise User Management &amp; Analytics</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="view-toggle" role="group" aria-label="View mode">
+          <button id="cardViewBtn" class="btn-toggle active" title="Grid Cards View">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Cards</span>
+          </button>
+          <button id="tableViewBtn" class="btn-toggle" title="Data Table View">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            <span>Table</span>
+          </button>
+        </div>
+
+        <button id="refreshBtn" class="btn btn-primary">
+          <svg id="refreshIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+          <span>Refresh Data</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Analytics Strip -->
+    <section class="kpi-grid" aria-label="Directory Statistics">
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Total Users (Directory)</span>
+          <span class="kpi-badge neutral">API Live</span>
+        </div>
+        <div class="kpi-value" id="totalUsersCount">0</div>
+        <div class="kpi-meta" id="pageUsersMeta">Showing 0 on current page</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Male Users</span>
+          <span class="kpi-badge male">Male</span>
+        </div>
+        <div class="kpi-value" id="maleUsersCount">0</div>
+        <div class="kpi-meta" id="maleUsersPct">0% of loaded page</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Female Users</span>
+          <span class="kpi-badge female">Female</span>
+        </div>
+        <div class="kpi-value" id="femaleUsersCount">0</div>
+        <div class="kpi-meta" id="femaleUsersPct">0% of loaded page</div>
+      </div>
+
+      <div class="kpi-card dept-summary-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Department Breakdown</span>
+          <span class="kpi-badge accent" id="deptTotalBadge">0 Depts</span>
+        </div>
+        <div class="dept-pills" id="departmentCountsContainer">
+          <span class="dept-pill-empty">Loading departments...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls Toolbar: Search, Filters, Sorting -->
+    <section class="controls-bar" aria-label="Search and Filters">
+      <div class="search-box">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search by first name or last name..."
+          autocomplete="off"
+        />
+        <button id="clearSearchBtn" class="clear-search hidden" title="Clear search">&times;</button>
+      </div>
+
+      <div class="filters-group">
+        <div class="control-item">
+          <label for="genderFilter">Gender</label>
+          <select id="genderFilter">
+            <option value="all">All Genders</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+
+        <div class="control-item">
+          <label for="ageFilter">Age Group</label>
+          <select id="ageFilter">
+            <option value="all">All Ages</option>
+            <option value="above30">Above 30 (&gt; 30)</option>
+            <option value="below30">Below 30 (&lt; 30)</option>
+          </select>
+        </div>
+
+        <div class="control-item">
+          <label for="departmentFilter">Department</label>
+          <select id="departmentFilter">
+            <option value="all">All Departments</option>
+          </select>
+        </div>
+
+        <div class="control-item">
+          <label for="sortSelect">Sort By</label>
+          <select id="sortSelect">
+            <option value="default">Default (ID)</option>
+            <option value="firstName-asc">First Name (A–Z)</option>
+            <option value="firstName-desc">First Name (Z–A)</option>
+            <option value="age-asc">Age (Ascending)</option>
+            <option value="age-desc">Age (Descending)</option>
+          </select>
+        </div>
+
+        <button id="resetFiltersBtn" class="btn btn-ghost">Reset</button>
+      </div>
+    </section>
+
+    <!-- Status States (Loading / Error / Empty) -->
+    <div id="loadingState" class="status-container hidden">
+      <div class="spinner"></div>
+      <p>Fetching user records from DummyJSON API...</p>
+    </div>
+
+    <div id="errorState" class="status-container error hidden">
+      <div class="status-icon">!</div>
+      <h3>Unable to Load Users</h3>
+      <p id="errorMessage">An unexpected network error occurred while reaching the server.</p>
+      <button id="retryBtn" class="btn btn-primary">Try Again</button>
+    </div>
+
+    <div id="emptyState" class="status-container hidden">
+      <div class="status-icon">0</div>
+      <h3>No Matching Users Found</h3>
+      <p>No users match your current search or filter criteria on this page.</p>
+      <button id="emptyResetBtn" class="btn btn-secondary">Clear Filters</button>
+    </div>
+
+    <!-- Main Dynamic Users Container -->
+    <main id="usersContainer" class="users-grid" aria-live="polite"></main>
+
+    <!-- Pagination Bar -->
+    <footer class="pagination-bar" id="paginationBar">
+      <div class="pagination-info" id="paginationInfo">
+        Showing 1–10 of 0 users
+      </div>
+      <div class="pagination-controls">
+        <button id="prevPageBtn" class="btn btn-secondary" disabled>
+          &larr; Previous
+        </button>
+        <span class="page-indicator" id="pageIndicator">Page 1 of 1</span>
+        <button id="nextPageBtn" class="btn btn-secondary" disabled>
+          Next &rarr;
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- User Details Modal -->
+  <div id="userModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalUserName">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <img id="modalAvatar" src="" alt="User Profile" class="modal-avatar" />
+          <div>
+            <span class="user-id-tag" id="modalUserId">ID #0</span>
+            <h2 id="modalUserName">User Full Name</h2>
+            <p id="modalUserRole" class="modal-subtitle">Title • Department</p>
+          </div>
+        </div>
+        <button id="closeModalBtn" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBodyContent"></div>
+      <div class="modal-footer">
+        <button id="closeModalFooterBtn" class="btn btn-primary">Close Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
