@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Information Management</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f3f6fb; color: #1f2937; }
+    header { background: #173b70; color: white; padding: 28px 18px; text-align: center; }
+    main { width: min(1000px, 92%); margin: 24px auto; }
+    .card { background: white; border-radius: 12px; padding: 20px; margin-bottom: 18px; box-shadow: 0 3px 14px #0000000d; }
+    h2 { color: #173b70; margin-top: 0; }
+    .student { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .student div { background: #eef4ff; padding: 12px; border-radius: 8px; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #101827; color: #d8e5f5; padding: 14px; border-radius: 8px; line-height: 1.5; }
+    footer { text-align: center; padding: 20px; color: #64748b; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Student Information Management</h1>
+    <p>JavaScript fundamentals, data types, hoisting and array methods</p>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Student Information</h2>
+      <div class="student" id="studentInfo"></div>
+    </section>
+    <section class="card">
+      <h2>JavaScript Demonstration Output</h2>
+      <p>Detailed examples are printed in the browser console. Press <strong>F12</strong> and open the Console tab.</p>
+      <pre id="output">Loading JavaScript examples...</pre>
+    </section>
+  </main>
+  <footer>Created using HTML, CSS and vanilla JavaScript.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
